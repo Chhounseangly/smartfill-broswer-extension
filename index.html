@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartFill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- ══════════════════ HEADER ══════════════════ -->
+      <header>
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SmartFill</span>
+        </div>
+        <div class="status" id="statusBadge">ready</div>
+      </header>
+
+      <!-- ══════════════════ TABS NAV ══════════════════ -->
+      <nav class="tabs">
+        <button class="tab active" data-tab="custom">Custom</button>
+        <button class="tab" data-tab="multi">Multi Profile</button>
+        <button class="tab" data-tab="login">Login</button>
+        <button class="tab" data-tab="personal">Personal</button>
+      </nav>
+
+      <!-- ══════════════════ CUSTOM TAB ══════════════════ -->
+      <section class="tab-panel active" id="tab-custom">
+
+        <!-- Profile selector bar (hidden until at least one profile exists) -->
+        <div id="profileBar" class="profile-bar hidden">
+          <select id="profileSelect" class="profile-select"></select>
+          <button class="icon-btn rename"    id="btnRenameProfile"    title="Rename">✎</button>
+          <button class="icon-btn duplicate" id="btnDuplicateProfile" title="Duplicate">⧉</button>
+          <button class="icon-btn danger"    id="btnDeleteProfile"    title="Delete">🗑</button>
+        </div>
+
+        <!-- State: initial prompt -->
+        <div id="scanEmpty" class="scan-empty">
+          <div class="scan-icon">🔍</div>
+          <p>Scan this page to detect all<br />unfilled custom fields</p>
+          <button class="btn-scan" id="btnScan">Click Scan Page Fields</button>
+        </div>
+
+        <!-- State: scanning in progress -->
+        <div id="scanLoading" class="scan-loading hidden">
+          <div class="spinner"></div>
+          <span>Scanning page…</span>
+        </div>
+
+        <!-- State: no unknown fields found -->
+        <div id="scanNone" class="scan-none hidden">
+          <span class="scan-none-icon">✓</span>
+          <p>No unknown fields found.<br />Login &amp; Personal cover everything!</p>
+          <button class="btn-scan btn-scan-sm" id="btnRescan1">↺ Rescan</button>
+        </div>
+
+        <!-- State: scan results -->
+        <div id="scanResults" class="hidden">
+          <div class="scan-header">
+            <span id="scanCount" class="scan-count"></span>
+            <div class="scan-header-actions">
+              <button class="btn-scan btn-scan-sm hidden" id="btnExport">📤 Export</button>
+              <label  class="btn-scan btn-scan-sm"        id="btnImport" for="importFile">📥 Import</label>
+              <input  type="file" accept=".csv" id="importFile" style="display:none" />
+              <button class="btn-scan btn-scan-sm"        id="btnRescan2">↺ Rescan</button>
+            </div>
+          </div>
+          <div id="scanList" class="scan-list"></div>
+        </div>
+
+        <div style="flex:1"></div>
+
+        <div class="actions">
+          <button class="btn-fill-all" data-mode="custom">⚡ Fill Custom</button>
+          <button class="btn-save hidden" id="btnSaveProfile" data-section="custom">Save</button>
+        </div>
+      </section>
+
+      <!-- ══════════════════ MULTI TAB ══════════════════ -->
+      <section class="tab-panel" id="tab-multi">
+        <div class="multi-header">
+          <span class="multi-title">Select profiles to fill together</span>
+          <button class="btn-scan btn-scan-sm" id="btnSelectAll">All</button>
+          <button class="btn-scan btn-scan-sm" id="btnSelectNone">None</button>
+        </div>
+        <div id="multiSelectList" class="multi-list"></div>
+        <div style="flex:1"></div>
+        <div class="actions">
+          <button class="btn-fill-all" id="btnFillSelected" disabled>⚡ Fill Selected</button>
+        </div>
+      </section>
+
+      <!-- ══════════════════ LOGIN TAB ══════════════════ -->
+      <section class="tab-panel" id="tab-login">
+        <div class="field-group">
+          <label for="login-username">Username / Email</label>
+          <input type="text" id="login-username" placeholder="john@example.com" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="off" />
+            <button class="eye-btn" id="togglePass" aria-label="Toggle password visibility">😳</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="login-email">Email (if separate)</label>
+          <input type="text" id="login-email" placeholder="john@example.com" autocomplete="off" />
+        </div>
+        <div style="flex:1"></div>
+        <div class="actions">
+          <button class="btn-fill-all" data-mode="login">⚡ Fill Login</button>
+          <button class="btn-save" data-section="login">Save</button>
+        </div>
+      </section>
+
+      <!-- ══════════════════ PERSONAL TAB ══════════════════ -->
+      <section class="tab-panel" id="tab-personal">
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="p-firstName">First Name</label>
+            <input type="text" id="p-firstName" placeholder="John" />
+          </div>
+          <div class="field-group">
+            <label for="p-lastName">Last Name</label>
+            <input type="text" id="p-lastName" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="p-email">Email</label>
+          <input type="text" id="p-email" placeholder="john@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="p-phone">Phone</label>
+          <input type="text" id="p-phone" placeholder="+855 12 000 000" />
+        </div>
+        <div class="field-group">
+          <label for="p-address">Address</label>
+          <input type="text" id="p-address" placeholder="05 Phnom Penh" />
+        </div>
+        <div class="grid-3">
+          <div class="field-group">
+            <label for="p-city">City</label>
+            <input type="text" id="p-city" placeholder="Phnom Penh" />
+          </div>
+          <div class="field-group">
+            <label for="p-zip">ZIP</label>
+            <input type="text" id="p-zip" placeholder="10001" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="p-country">Country</label>
+            <input type="text" id="p-country" placeholder="Cambodia" />
+          </div>
+          <div class="field-group">
+            <label for="p-company">Company</label>
+            <input type="text" id="p-company" placeholder="Tech" />
+          </div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="actions">
+          <button class="btn-fill-all" data-mode="personal">⚡ Fill Personal</button>
+          <button class="btn-save" data-section="personal">Save</button>
+        </div>
+      </section>
+
+      <!-- Global toast notification -->
+      <div class="toast" id="toast"></div>
+
+    </div><!-- /.app -->
+
+    <!--
+      Load order matters — each file can only use globals defined before it.
+      No module system needed; every file just declares functions/constants globally.
+
+      Dependency layers (top = no deps, bottom = most deps):
+        1.  constants   — pure data
+        2.  utils       — pure functions
+        3.  storage     — chrome.storage wrappers (needs constants)
+        4.  ui          — toast + status badge (no state deps)
+        5.  state       — shared mutable object (no deps)
+        6.  form        — DOM read/write helpers (needs constants)
+        7.  scanState   — scan panel visibility (needs state)
+        8.  scanRender  — build + wire scan rows (needs state, storage, utils, scanState)
+        9.  scan        — run a page scan (needs all of the above)
+        10. fill        — send AUTOFILL message (needs ui)
+        11. profileBar  — profile dropdown + select (needs state, storage, ui, utils, scanRender, scanState)
+        12. modals      — save/rename/duplicate/delete (needs all of the above)
+        13. csv         — export + import (needs state, storage, ui, utils, profileBar)
+        14. multiSelect — multi-profile checklist + merged fill (needs state, fill, ui, utils)
+        15. popup       — DOMContentLoaded entry point (needs everything)
+    -->
+    <script src="popup/constants.js"></script>
+    <script src="popup/utils.js"></script>
+    <script src="popup/storage.js"></script>
+    <script src="popup/ui.js"></script>
+    <script src="popup/state.js"></script>
+    <script src="popup/form.js"></script>
+    <script src="popup/scanState.js"></script>
+    <script src="popup/scanRender.js"></script>
+    <script src="popup/scan.js"></script>
+    <script src="popup/fill.js"></script>
+    <script src="popup/profileBar.js"></script>
+    <script src="popup/modals.js"></script>
+    <script src="popup/csv.js"></script>
+    <script src="popup/multiSelect.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
