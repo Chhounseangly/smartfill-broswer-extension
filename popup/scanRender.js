@@ -44,9 +44,12 @@ function buildSelectInput(field, index) {
 
   return `
     <div class="field-input-row">
-      <select data-idx="${index}" class="${field.value ? "has-value" : ""}">
-        <option value="">— choose —</option>${options}
-      </select>
+      <div class="select-wrapper">
+        <select data-idx="${index}" class="${field.value ? "has-value" : ""}">
+          <option value="">— choose —</option>${options}
+        </select>
+        <span class="arrow">▼</span>
+      </div>
       <button class="btn-clear-field icon-btn danger" data-idx="${index}" title="Clear field">✕</button>
     </div>`;
 }

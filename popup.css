@@ -377,20 +377,50 @@ select option {
   }
 }
 
-.profile-select {
-  flex: 1;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 8px;
-  background: transparent;
-  border-color: transparent;
-  color: var(--accent2);
-  font-family: sans-serif
+.select-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
 }
 
-.profile-select:focus {
-  border-color: var(--accent);
-  box-shadow: none
+.profile-select {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 28px 5px 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--accent2);
+    font-family: sans-serif;
+    cursor: pointer;
+    outline: none;
+
+   
+}
+/* Hide native arrow */
+select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.profile-select::-ms-expand {
+    display: none;
+}
+
+.arrow {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform .3s ease-in-out;
+    pointer-events: none;
+    color: var(--accent2);
+}
+
+.arrow.open {
+    transform: translateY(-50%) rotate(180deg);
 }
 
 .icon-btn {

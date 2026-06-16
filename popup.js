@@ -154,4 +154,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     multiState.selectedIds.clear();
     renderMultiSelectList();
   });
+
+  document.addEventListener("focusin", function (e) {
+      if (e.target.matches(".select-wrapper select")) {
+          const arrow = e.target.parentElement.querySelector(".arrow");
+          arrow.classList.add("open");
+      }
+  });
+
+  document.addEventListener("focusout", function (e) {
+      if (e.target.matches(".select-wrapper select")) {
+          const arrow = e.target.parentElement.querySelector(".arrow");
+          arrow.classList.remove("open");
+      }
+  });
 });

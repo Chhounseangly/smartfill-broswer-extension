@@ -36,7 +36,10 @@
 
         <!-- Profile selector bar (hidden until at least one profile exists) -->
         <div id="profileBar" class="profile-bar hidden">
-          <select id="profileSelect" class="profile-select"></select>
+          <div class="select-wrapper">
+              <select id="profileSelect" class="profile-select"></select>
+              <span class="arrow">▼</span>
+          </div>
           <button class="icon-btn rename"    id="btnRenameProfile"    title="Rename">✎</button>
           <button class="icon-btn duplicate" id="btnDuplicateProfile" title="Duplicate">⧉</button>
           <button class="icon-btn danger"    id="btnDeleteProfile"    title="Delete">🗑</button>
